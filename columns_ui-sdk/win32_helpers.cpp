@@ -1,5 +1,7 @@
 #include "ui_extension.h"
 
+#include <windowsx.h>
+
 namespace win32_helpers {
 
 void send_message_to_direct_children(HWND wnd_parent, UINT msg, WPARAM wp, LPARAM lp)
@@ -137,6 +139,13 @@ void uGetMenuFont(LOGFONT* p_lf)
 void uGetIconFont(LOGFONT* p_lf)
 {
     SystemParametersInfo(SPI_GETICONTITLELOGFONT, 0, p_lf, 0);
+}
+
+void GetMessagePos(LPPOINT pt)
+{
+    DWORD mp = GetMessagePos();
+    pt->x = GET_X_LPARAM(mp);
+    pt->y = GET_Y_LPARAM(mp);
 }
 
 BOOL uFormatMessage(DWORD dw_error, pfc::string_base& out)

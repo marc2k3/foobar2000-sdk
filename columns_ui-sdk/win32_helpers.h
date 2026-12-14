@@ -1,9 +1,5 @@
 #pragma once
 
-#include <Windows.h>
-#include <windowsx.h>
-#include <CommCtrl.h>
-
 typedef REBARBANDINFOA uREBARBANDINFO;
 
 // set insert to false to set the item instead
@@ -29,12 +25,7 @@ HFONT uCreateMenuFont(bool vertical = false);
 void uGetMenuFont(LOGFONT* p_lf);
 void uGetIconFont(LOGFONT* p_lf);
 
-inline void GetMessagePos(LPPOINT pt)
-{
-    DWORD mp = GetMessagePos();
-    pt->x = GET_X_LPARAM(mp);
-    pt->y = GET_Y_LPARAM(mp);
-}
+void GetMessagePos(LPPOINT pt);
 
 BOOL uFormatMessage(DWORD dw_error, pfc::string_base& out);
 
